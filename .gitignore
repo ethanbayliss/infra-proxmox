@@ -6,3 +6,4 @@
 *.tfvars.json
 *.tfplan
 crash*.log
+.env
