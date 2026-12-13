@@ -8,6 +8,6 @@ terraform {
 }
 
 provider "proxmox" {
-  endpoint = "https://${local.node_fqdns.pve02}:8006/"
+  endpoint = "https://pve02.e10.au:8006/"
   insecure = false
 }
