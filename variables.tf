@@ -21,3 +21,9 @@ variable "proxmox_ssh_password" {
   type        = string
   sensitive   = true
 }
+
+variable "root_authorized_key" {
+  description = "Public key (id_ed25519_old from the Bitwarden SSH agent) granted root SSH access to the nodes."
+  type        = string
+  default     = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPzMTlTh4gZzmgGX0PNcJ+DfFTvVtqa7d65zPW4LPVYd id_ed25519_old"
+}
