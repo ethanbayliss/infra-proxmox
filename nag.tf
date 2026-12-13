@@ -6,14 +6,16 @@ resource "terraform_data" "pve02_remove_nag" {
     filesha256("${path.module}/files/no-nag-script"),
   ]
 
+  depends_on = [terraform_data.pve02_root_authorized_key]
+
   connection {
-    type     = "ssh"
-    host     = var.pve02_ssh_host
-    host_key = var.pve02_ssh_host_key
-    user     = var.proxmox_ssh_user
-    password = var.proxmox_ssh_password
-    agent    = false
-    timeout  = "30s"
+    type           = "ssh"
+    host           = var.pve02_ssh_host
+    host_key       = var.pve02_ssh_host_key
+    user           = var.proxmox_ssh_user
+    agent          = true
+    agent_identity = var.ssh_agent_identity
+    timeout        = "30s"
   }
 
   provisioner "file" {

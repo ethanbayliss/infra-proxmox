@@ -17,13 +17,20 @@ variable "proxmox_ssh_user" {
 }
 
 variable "proxmox_ssh_password" {
-  description = "SSH password for proxmox_ssh_user."
+  description = "SSH password for proxmox_ssh_user. Only used to bootstrap root_authorized_key onto a fresh node; everything else authenticates via the SSH agent."
   type        = string
   sensitive   = true
+  default     = null
 }
 
 variable "root_authorized_key" {
   description = "Public key (id_ed25519_old from the Bitwarden SSH agent) granted root SSH access to the nodes."
   type        = string
   default     = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPzMTlTh4gZzmgGX0PNcJ+DfFTvVtqa7d65zPW4LPVYd id_ed25519_old"
+}
+
+variable "ssh_agent_identity" {
+  description = "Agent key (by comment) used for SSH once bootstrapped. Pinned so other agent keys don't burn sshd's MaxAuthTries."
+  type        = string
+  default     = "id_ed25519_old"
 }

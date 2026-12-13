@@ -1,8 +1,13 @@
 # Appends rather than overwrites: root's authorized_keys symlinks to the
 # cluster-shared /etc/pve/priv/authorized_keys, which holds the node keys
 # Proxmox needs for intra-cluster SSH.
+#
+# This is the only password-authenticated step. Everything else connects with
+# the agent key and depends on this resource (directly, or through the proxmox
+# provider's ssh.username), so the key is in place before it's used.
 resource "terraform_data" "pve02_root_authorized_key" {
   triggers_replace = [var.root_authorized_key]
+  input            = var.proxmox_ssh_user
 
   connection {
     type     = "ssh"
